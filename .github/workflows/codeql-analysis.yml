@@ -27,29 +27,11 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
 
-    - name: Set up JDK 8
-      uses: actions/setup-java@v4
-      with:
-        distribution: 'temurin'
-        java-version: '8'
-
-    - name: Set up Android SDK
-      uses: android-actions/setup-android@v3
-
-    - name: Install Android SDK components
-      run: |
-        sdkmanager "platforms;android-23" "build-tools;23.0.2"
-
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v3
       with:
         languages: "java"
-        build-mode: manual
-
-    - name: Build
-      run: |
-        chmod +x gradlew
-        ./gradlew assemble --no-daemon || echo "Build failed, CodeQL will analyze source directly"
+        build-mode: none
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@v3
